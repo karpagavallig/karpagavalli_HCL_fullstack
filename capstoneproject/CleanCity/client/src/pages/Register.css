@@ -1,0 +1,221 @@
+
+.register-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-family: Arial, sans-serif;
+    background: #f8faf9;
+}
+
+.register-left {
+    background: linear-gradient(145deg, #064e3b, #047857);
+    color: white;
+    padding: 50px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.register-brand {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.register-brand span {
+    font-size: 36px;
+    margin-right: 10px;
+}
+
+.register-hero {
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.register-tag {
+    color: #a7f3d0;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.register-hero h1 {
+    font-size: clamp(38px, 4vw, 56px);
+    line-height: 1.15;
+    margin: 22px 0;
+}
+
+.register-hero h1 span {
+    color: #a7f3d0;
+}
+
+.register-hero p {
+    color: #d1fae5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.register-benefits {
+    margin-top: 35px;
+    display: grid;
+    gap: 18px;
+    color: #ecfdf5;
+    font-size: 15px;
+}
+
+.register-footer {
+    color: #d1fae5;
+    font-size: 12px;
+}
+
+.register-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 38px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px #064e3b12;
+}
+
+.register-mobile-brand {
+    display: none;
+}
+
+.register-heading span {
+    color: #059669;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.register-heading h2 {
+    color: #12352b;
+    font-size: 29px;
+    margin: 12px 0 8px;
+}
+
+.register-heading p {
+    color: #718078;
+    margin-bottom: 24px;
+}
+
+.register-card label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #244238;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.register-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce7e1;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.register-card input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px #05966918;
+}
+
+.register-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #059669;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.register-button:hover {
+    background: #047857;
+}
+
+.register-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.register-error,
+.register-success {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.register-error {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.register-success {
+    color: #047857;
+    background: #ecfdf5;
+}
+
+.register-login-link {
+    text-align: center;
+    margin-top: 23px;
+    color: #718078;
+    font-size: 14px;
+}
+
+.register-login-link a {
+    color: #059669;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-security {
+    border-top: 1px solid #edf2ef;
+    margin-top: 25px;
+    padding-top: 17px;
+    color: #718078;
+    text-align: center;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .register-page {
+        grid-template-columns: 1fr;
+    }
+
+    .register-left {
+        display: none;
+    }
+
+    .register-right {
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .register-card {
+        padding: 30px 24px;
+    }
+
+    .register-mobile-brand {
+        display: block;
+        color: #047857;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 28px;
+    }
+}
