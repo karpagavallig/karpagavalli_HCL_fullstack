@@ -1,4 +1,7 @@
-const API_BASE_URL = "http://localhost:5000/api";
+
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "") + "/api";
 
 // Common API request function
 const apiRequest = async (endpoint, options = {}) => {
@@ -10,13 +13,10 @@ const apiRequest = async (endpoint, options = {}) => {
         ...options.headers
     };
 
-    // Set JSON content type only for normal JSON requests.
-    // FormData must set its own multipart boundary automatically.
     if (!isFormData && options.body !== undefined) {
         headers["Content-Type"] = "application/json";
     }
 
-    // Preserve JWT authentication
     if (token) {
         headers.Authorization = `Bearer ${token}`;
     }
