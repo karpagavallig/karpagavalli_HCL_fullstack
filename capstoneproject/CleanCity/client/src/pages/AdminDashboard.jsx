@@ -1,9 +1,12 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AdminDashboard.css";
 
-const API = "http://localhost:5000/api";
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const API = `${API_BASE_URL}/api`;
 
 const getToken = () => localStorage.getItem("token");
 
@@ -450,8 +453,8 @@ export default function AdminDashboard() {
 
     const attachmentUrl = (filePath) => {
         if (!filePath) return "#";
-        if (filePath.startsWith("http")) return filePath;
-        return `http://localhost:5000${filePath.startsWith("/") ? "" : "/"}${filePath}`;
+        if (/^https?:\/\//i.test(filePath)) return filePath;
+        return `${API_BASE_URL}${filePath.startsWith("/") ? "" : "/"}${filePath}`;
     };
 
     return (
@@ -763,7 +766,6 @@ export default function AdminDashboard() {
                                                 <th>Action</th>
                                             </tr>
                                         </thead>
-
                                         <tbody>
                                             {filteredReports.length ? (
                                                 filteredReports.map((report) => (
